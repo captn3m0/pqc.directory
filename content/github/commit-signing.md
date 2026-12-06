@@ -7,7 +7,7 @@ website: https://docs.github.com/en/authentication/managing-commit-signature-ver
 
 [Commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification) is the GitHub feature that marks commits and tags as verified when their signature matches a key the author has registered.
 
-GitHub verifies GPG, SSH and S/MIME signatures, and the documentation does not list which [key types or algorithms it verifies](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification). SSH signing keys follow the SSH key rules, so new RSA keys must be at least 3072 bits ["both for signing and authentication"](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/). No post-quantum signature type is documented or announced, and no commitment is published.
+GitHub verifies GPG, SSH and S/MIME signatures, but its documentation doesn't list which [key types or algorithms it verifies](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification). It hasn't documented or announced a post-quantum signature type, and has published no commitment. SSH signing keys follow the SSH key rules, so new RSA keys must be at least 3072 bits ["both for signing and authentication"](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/).
 
 ## Mitigation
 
