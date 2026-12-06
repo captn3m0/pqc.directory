@@ -8,6 +8,12 @@ RSA is a public-key algorithm specified in [RFC 8017](https://www.rfc-editor.org
 
 RSA is classical, so it is not post-quantum. Guidance about it is always about a modulus size (2048, 3072 or 4096 bits), and CNSA 1.0 sets a "Minimum 3072-bit modulus". It is not in the [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) table.
 
+## What to know
+
+- **The name doesn't tell you the key size.** Identifiers give the scheme and hash; the size has to be read from the key or certificate.
+- **Roots:** the [NSA advisory of December 2026](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) says "Verify the use of RSA 3K or P-384 as the base size for roots when updating infrastructure", with the footnote "2K may be required for legacy support in certain instances."
+- **SSH:** [the three names](https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml#ssh-parameters-19) use the same `ssh-rsa` key format; the name selects the signature hash.
+
 ## Identifiers
 
 | Protocol | Identifier | Reference |
@@ -16,14 +22,3 @@ RSA is classical, so it is not post-quantum. Guidance about it is always about a
 | SSH public key algorithm | `rsa-sha2-256`, `rsa-sha2-512`; `ssh-rsa` is the SHA-1 form | [IANA SSH Public Key Algorithm Names](https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml#ssh-parameters-19) |
 | DNSSEC algorithm number | 8, `RSASHA256`; 10, `RSASHA512` | [IANA DNS Security Algorithm Numbers](https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml) |
 | JOSE `alg` | `RS256` (RSASSA-PKCS1-v1_5 with SHA-256), `PS256` (RSASSA-PSS) | [JSON Web Signature and Encryption Algorithms](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) |
-
-- Standards: [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html) (PKCS #1 v2.2: RSASSA-PSS, RSASSA-PKCS1-v1_5, RSAES-OAEP) and [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final) (2023-02-03).
-- Identifiers give the scheme and hash, not usually the key size, which has to be read from the key or certificate.
-- [In SSH](https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml#ssh-parameters-19), the three names use the same `ssh-rsa` key format; the name selects the signature hash.
-
-## Where it appears in guidance
-
-- CNSA 1.0, as tabulated in the [NSA advisory of December 2026](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF): "Minimum 3072-bit modulus for all classification levels", for both key establishment and digital signatures.
-- The same advisory, on roots of trust: "Verify the use of RSA 3K or P-384 as the base size for roots when updating infrastructure", with the footnote "2K may be required for legacy support in certain instances."
-- [The IANA JOSE registry](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) lists `RS256` as "Recommended" (as of 2026-12-05).
-- [The IANA DNSSEC registry](https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml) lists algorithm 8 as RECOMMENDED for signing and MUST implement (as of 2026-12-05).
