@@ -1,9 +1,9 @@
 ---
 title: Home
-description: Tracking Post-Quantum Cryptography deployment across protocols, services, and various products.
+description: Where post-quantum cryptography is supported, by protocol, product and service.
 ---
 
-Helping you track your PQC rollout by telling you what you need to know for everything you run. This website tracks PQC relevant changes across notable projects. This is a wiki so you can contribute corrections and fixes.
+pqc.directory tracks where post-quantum cryptography works today: which protocols, software and services support it, from which version, with a link to the source for each claim. It's a wiki, so anyone can fix a page or add a new one.
 
 ### Protocols
 
@@ -50,7 +50,7 @@ Helping you track your PQC rollout by telling you what you need to know for ever
 | [Signal](/signal/) | {green}hybrid, PQXDH and SPQR | {red}classical | {red}no |
 | [iMessage](/apple/imessage/) | {green}hybrid, PQ3 since iOS 17.4 | {red}classical, ECDSA P-256 | {grey}no setting found |
 
-## Recent Events (Subscribe over [RSS](/news/feed.xml) or [Email](#subscribe))
+## Recent events (subscribe over [RSS](/news/feed.xml) or [Email](#subscribe))
 
 ```news 10
 ```

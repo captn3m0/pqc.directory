@@ -3,9 +3,7 @@ title: Proofs
 description: Every generated proof on one page, with the result that matters and a link to the tool's report.
 ---
 
-These tables are generated from the latest run of each proof. A proof is a report from a standard tool; see [how proofs work](/contributing/proofs/). Each row links to the full report.
-
-An empty or "none" result is an observation from one place on one date. It is not a statement about what the product can be configured to do.
+These tables come from the latest run of each proof; see [how proofs work](/contributing/proofs/). Each row links to the full report.
 
 ## TLS servers
 
