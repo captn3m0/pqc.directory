@@ -6,21 +6,12 @@ vendor: GitHub
 website: https://github.com/
 ---
 
-[GitHub](https://github.com/) hosts Git repositories and the tools around them: Actions, authentication, commit signing and the GitHub CLI. Customers can also run it themselves as Enterprise Server.
+[GitHub](https://github.com/) hosts Git repositories and the tools around them. Customers can also run it themselves as Enterprise Server.
 
-The only post-quantum capability GitHub has documented is default hybrid key exchange for [SSH](/github/ssh/): [sntrup761x25519-sha512](/sntrup761x25519-sha512/) since 2025-09-17 and [mlkem768x25519-sha256](/mlkem768x25519-sha256/) since 2026-10-14, when the client prefers them. Neither is offered in the [United States region of GHE.com](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). Nothing is published about post-quantum key agreement or certificates for [HTTPS](/github/https/), and authentication and signing are classical everywhere, including SSH host and user keys, GitHub App tokens, commit signatures and attestations. The one stated commitment is undated: GitHub will "update you on our offerings" as its SSH libraries gain further post-quantum algorithms, "including ones that comply with FIPS". Users of github.com cannot disable classical algorithms, though an Enterprise Server administrator can [restrict the SSH and TLS algorithm lists](https://docs.github.com/en/enterprise-server@3.22/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-tls-and-ssh-ciphers).
+GitHub's one post-quantum feature is hybrid key exchange for [SSH](/github/ssh/), used by default when the client prefers it: [sntrup761x25519-sha512](/sntrup761x25519-sha512/) since 2025-09-17 and [mlkem768x25519-sha256](/mlkem768x25519-sha256/) since 2026-10-14. Neither is offered in the [United States region of GHE.com](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). Everything else is classical, and you can't turn off classical algorithms on github.com.
 
 {: .progress }
 > mlkem768x25519-sha256 for Enterprise Server SSH is planned for version 3.24; see [Enterprise Server](/github/enterprise-server/).
-
-## Deployments
-
-| Deployment | What it is |
-|---|---|
-| github.com | The public service, including GitHub Enterprise Cloud. |
-| GHE.com | GitHub Enterprise Cloud with data residency, hosted per region. |
-| GHE.com, United States region | The same, [restricted to FIPS-approved cryptography](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). |
-| Enterprise Server | Self-hosted, versioned releases. See [Enterprise Server](/github/enterprise-server/). |
 
 ## Pages
 
