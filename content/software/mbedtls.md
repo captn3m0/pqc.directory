@@ -9,7 +9,9 @@ alternate_urls: /mbed-tls, /mbed
 
 [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) is a TLS and X.509 library for embedded systems. Its cryptography lives in the TF-PSA-Crypto project.
 
-No release has post-quantum key agreement or authentication in TLS. [ML-DSA](/ml-dsa/)-87 exists at the PSA driver dispatch layer in TF-PSA-Crypto, off by default and experimental, and "is not yet exposed to applications", with no TLS or [X.509 use](https://github.com/Mbed-TLS/TF-PSA-Crypto/releases/tag/tf-psa-crypto-1.3.0). [ML-KEM](/ml-kem/) has been requested, and a maintainer said on 2026-05-25 that it will follow mldsa-native, with no date. [The roadmap](https://mbed-tls.readthedocs.io/en/latest/project/roadmap/) lists "ML-DSA - Initial support" under 2026 CQ2 and "ML-KEM Support" under "Future", on "very rough estimates".
+No release does post-quantum key agreement or authentication in TLS. TF-PSA-Crypto has [ML-DSA](/ml-dsa/)-87 at the PSA driver dispatch layer, but it's experimental, off by default and "is not yet exposed to applications". It isn't used for TLS or [X.509](https://github.com/Mbed-TLS/TF-PSA-Crypto/releases/tag/tf-psa-crypto-1.3.0).
+
+[ML-KEM](/ml-kem/) has been requested, and [the roadmap](https://mbed-tls.readthedocs.io/en/latest/project/roadmap/) lists "ML-KEM Support" under "Future".
 
 ## Mitigation
 
