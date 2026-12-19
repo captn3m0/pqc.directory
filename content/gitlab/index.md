@@ -8,10 +8,10 @@ website: https://about.gitlab.com/
 
 [GitLab](https://about.gitlab.com/) is a Git hosting and software development platform, available as GitLab.com, as GitLab Dedicated and as self-managed instances.
 
-GitLab hasn't made any post-quantum statement or commitment for GitLab.com. For GitLab Dedicated and self-managed instances, [mlkem768x25519-sha256](/mlkem768x25519-sha256/) is [offered by OpenSSH 9.9 or later and by `gitlab-sshd` from GitLab 18.2.4](https://support.gitlab.com/hc/en-us/articles/23586531345820-Troubleshooting-Post-Quantum-SSH-Key-Exchange-Warning-When-Connecting-to-GitLab). SSH host keys and user keys are classical.
+Since 2026-12-18, [GitLab.com offers](https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/) hybrid key exchange, a hybrid ML-DSA host key, and hybrid ML-DSA user keys. The ML-DSA keys need OpenSSH 10.6 or later on the client. GitLab 19.7 accepts the new user keys on self-managed and Dedicated instances too, if their SSH server supports them. See [GitLab SSH](/gitlab/ssh/). Nothing is published for HTTPS.
 
 ## Pages
 
 | Page | Covers | State |
 |---|---|---|
-| [GitLab SSH](/gitlab/ssh/) | Key exchange, host keys, user keys, administrator settings, HTTPS | Hybrid key exchange available on self-managed; GitLab.com unpublished |
+| [GitLab SSH](/gitlab/ssh/) | Key exchange, host keys, user keys, administrator settings, HTTPS | GitLab.com post-quantum for SSH; self-managed depends on the SSH server |

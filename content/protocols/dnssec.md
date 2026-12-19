@@ -6,7 +6,7 @@ alternate_urls: /dns
 
 DNSSEC adds signatures to DNS records so a resolver can check that an answer was not altered. It uses `DNSKEY`, `DS` and `RRSIG` records, each carrying an algorithm number, and has no key agreement.
 
-The widely used [algorithm numbers](https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml) are classical: 8 (RSA with SHA-256), 13 ([ECDSA P-256](/ecdsa-p256/)) and 15 ([Ed25519](/ed25519/)). Algorithm 18 is assigned to [ML-DSA-44](/ml-dsa/) against an [Internet-Draft](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa/03/), with status MAY for both signing and validating. [Cloudflare's 1.1.1.1 resolver](https://blog.cloudflare.com/post-quantum-dnssec-1111/) has validated ML-DSA-44 signatures since 2026-09-10.
+The widely used [algorithm numbers](https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml) are classical: 8 (RSA with SHA-256), 13 ([ECDSA P-256](/ecdsa-p256/)) and 15 ([Ed25519](/ed25519/)). Algorithm 18 is assigned to [ML-DSA-44](/ml-dsa/) against an [Internet-Draft](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa/03/), with status MAY for both signing and validating. [Cloudflare's 1.1.1.1 resolver](https://blog.cloudflare.com/post-quantum-dnssec-1111/) has validated ML-DSA-44 signatures since 2026-09-10. A [draft transition plan](https://www.ietf.org/archive/id/draft-jabley-dnsop-pq-dnssec-transition-00.html) from 2026-12-18 sets out four phases, with no dates.
 
 {: .blocked }
 > No post-quantum DNSSEC algorithm is specified in an RFC.
@@ -43,6 +43,21 @@ A zone can be signed with more than one algorithm. [The ML-DSA draft](https://da
 - Enforcement therefore sits in what the zone operator signs with and in the policy of each validating resolver.
 - Research: the IETF community wiki for the [`pq-dnssec`](https://wiki.ietf.org/en/group/pq-dnssec) mailing list collects work on post-quantum DNSSEC; it states that the group "is not an IETF Working Group and does not produce documents that are part of the IETF Standards Process".
 
+## Transition plan
+
+An [individual Internet-Draft](https://www.ietf.org/archive/id/draft-jabley-dnsop-pq-dnssec-transition-00.html) by Joe Abley of Cloudflare, published on 2026-12-18, proposes moving DNSSEC to post-quantum signatures in four phases. It has not been adopted by the DNSOP working group, and it does not pick an algorithm, change the protocol or give dates.
+
+| Phase | What happens | Who is protected |
+|---|---|---|
+| 1 | Registries accept DS records for post-quantum algorithms | Nobody |
+| 2 | Zones are signed with both a classical and a post-quantum algorithm | Nobody |
+| 3 | Resolvers that opt in require the post-quantum signature when the DS record lists one | Users of those resolvers |
+| 4 | Zones drop the classical algorithm | Every resolver that supports the post-quantum algorithm |
+
+- Protection "arrives from the top down": nothing is protected until the root zone and the top-level domain are signed with a post-quantum algorithm.
+- Post-quantum signatures are large (2420 bytes for ML-DSA-44), so the plan expects more DNS over TCP. A [companion draft](https://datatracker.ietf.org/doc/draft-jabley-dnsop-selective-rrsig/) lets servers leave them out of UDP responses.
+- In phase 4, resolvers that do not support the new algorithm treat the zone as unsigned.
+
 ## Implementations
 
 - Cloudflare 1.1.1.1 (resolver, validation): [the post of 2026-09-10](https://blog.cloudflare.com/post-quantum-dnssec-1111/) says "1.1.1.1 now validates DNSSEC signatures made with ML-DSA-44, a post-quantum signature algorithm standardized by the National Institute of Standards and Technology (NIST)."
@@ -50,3 +65,4 @@ A zone can be signed with more than one algorithm. [The ML-DSA draft](https://da
   - If a parent zone's DS record set contains a post-quantum algorithm, the resolver "requires at least one valid post-quantum validation path; a conventional path is no longer sufficient", which the post calls "not (yet) normal DNSSEC validation behavior".
   - Zones signed with classical algorithms "continue to validate as before"; signing of hosted zones and registrar DS support are described as the next step, not as available.
   - See [Cloudflare DNS](/cloudflare/dns/).
+- Unbound (resolver): `harden-algo-downgrade` is "off by default", and [the transition draft notes](https://www.ietf.org/archive/id/draft-jabley-dnsop-pq-dnssec-transition-00.html) that it "applies to every algorithm, not only to post-quantum ones", so it is not the phase 3 policy.

@@ -17,7 +17,7 @@ module Pqc
     unless entry
       return %(<aside class="proof pending"><p><strong>Proof <code>#{h(id)}</code></strong> has not run yet. <a href="#{recipe}">Recipe</a></p></aside>)
     end
-    failed = entry["status"] != "ok"
+    failed = entry["status"] != "ok" || entry["failing_since"]
     report = entry["report"].to_s.match?(%r{\Aproofs/reports/[a-z0-9.-]+\z}) ? %(<a href="https://github.com/captn3m0/pqc-data/blob/main/#{entry["report"]}">Full report</a> · ) : ""
     rows = (entry["summary"] || []).map do |k, v|
       mark = k.to_s.start_with?("Post-quantum") ? (v.to_s.match?(/\A(none|no )/i) ? "{red}" : "{green}") : "{plain}"
@@ -25,11 +25,11 @@ module Pqc
     end.join
     <<~HTML
       <aside class="proof#{failed ? " failed" : ""}">
-      <p class="proof-title"><strong>#{h(entry["title"] || id)}</strong> <span class="proof-tag">#{failed ? "could not check" : "observed"}</span></p>
+      <p class="proof-title"><strong>#{h(entry["title"] || id)}</strong> <span class="proof-tag">#{entry["failing_since"] ? "could not check since #{h(entry["failing_since"])}" : (failed ? "could not check" : "observed")}</span></p>
       <p class="proof-cmd"><code>#{h(entry["command"])}</code></p>
       #{rows.empty? ? "" : "<table>#{rows}</table>"}
       <details><summary>Report excerpt</summary><pre>#{h(entry["raw"])}</pre></details>
-      <p class="proof-meta">#{entry["tool"] ? "Tool: #{h(entry["tool"])}. " : ""}Checked #{h(entry["checked"].to_s[0, 10])}. Result last changed #{h(entry["changed"].to_s[0, 10])}. #{report}<a href="#{recipe}">Recipe</a></p>
+      <p class="proof-meta">#{entry["tool"] ? "Tool: #{h(entry["tool"])}. " : ""}Checked daily. Result last changed #{h(entry["changed"].to_s[0, 10])}. #{report}<a href="#{recipe}">Recipe</a></p>
       </aside>
     HTML
   end
@@ -42,9 +42,9 @@ module Pqc
       report = e["report"].to_s.match?(%r{\Aproofs/reports/[a-z0-9.-]+\z}) ? %(<a href="https://github.com/captn3m0/pqc-data/blob/main/#{e["report"]}">report</a>) : ""
       value = found ? found[1].to_s : ""
       mark = value.empty? ? "{grey}" : (value.match?(/\A(none|no )/i) ? "{red}" : "{green}")
-      "<tr><td>#{h(e["title"])}</td><td>#{mark}#{h(value)}</td><td>#{h(e["checked"].to_s[0, 10])}</td><td>#{report}</td></tr>"
+      "<tr><td>#{h(e["title"])}</td><td>#{mark}#{h(value)}</td><td>#{h(e["changed"].to_s[0, 10])}</td><td>#{report}</td></tr>"
     end.join
-    %(<div class="table-wrapper"><table><thead><tr><th>Proof</th><th>#{h(KEY_ROW[kind])}</th><th>Checked</th><th></th></tr></thead><tbody>#{body}</tbody></table></div>)
+    %(<div class="table-wrapper"><table><thead><tr><th>Proof</th><th>#{h(KEY_ROW[kind])}</th><th>Last changed</th><th></th></tr></thead><tbody>#{body}</tbody></table></div>)
   end
 
   class << self
