@@ -3,7 +3,7 @@ title: Protocols
 description: Where post-quantum algorithms fit into each protocol.
 ---
 
-Each page explains which parts of the protocol use public-key cryptography, which post-quantum options are standardised for each part, and what remains unspecified.
+Where each protocol stands on post-quantum, and the page with the details.
 
 | Protocol and function | State | Page |
 |---|---|---|
@@ -19,10 +19,10 @@ Each page explains which parts of the protocol use public-key cryptography, whic
 | WebAuthn credential signatures | {orange}ML-DSA COSE identifiers registered (RFC 9964); not in the WebAuthn Level 3 text | [WebAuthn and FIDO](/webauthn/) |
 | WireGuard handshake | {red}nothing standardised; optional pre-shared key | [WireGuard protocol](/wireguard-protocol/) |
 | DNSSEC signatures | draft (ML-DSA-44, algorithm 18) | [DNSSEC](/dnssec/) |
-| Wi-Fi WPA/WPA2-Personal and WEP | symmetric only; nothing to standardise for key establishment | [Wi-Fi link security](/wi-fi/) |
+| Wi-Fi WPA/WPA2-Personal and WEP | symmetric only | [Wi-Fi link security](/wi-fi/) |
 | Wi-Fi WPA3-Personal key establishment (SAE) | classical; no post-quantum group defined; IEEE P802.11bt in letter ballot | [Wi-Fi link security](/wi-fi/) |
 | Wi-Fi Enterprise authentication (EAP-TLS) | draft (draft-ietf-emu-pqc-eap-tls) | [Wi-Fi link security](/wi-fi/) |
-| RCS transport (client to operator or hub) | {red}SIP and MSRP over TLS (per Google); no post-quantum option specified in the documents read | [RCS messaging](/rcs/) |
+| RCS transport (client to operator or hub) | {red}SIP and MSRP over TLS; no post-quantum option specified | [RCS messaging](/rcs/) |
 | RCS end-to-end encryption | {red}MLS (RFC 9420) in GSMA RCC.16 v3.0; no post-quantum ciphersuite specified | [RCS messaging](/rcs/) |
 | MLS ciphersuites | {orange}seven registered, all classical; hybrid ML-KEM ciphersuite draft with the IESG | [MLS](/mls/) |
 | OpenVPN control channel | inherits TLS from the library | [OpenVPN protocol](/openvpn-protocol/) |
