@@ -29,4 +29,4 @@ The registry also lists the non-composite, different key types `ssh-mldsa-44`, `
 
 ## Guidance
 
-No guidance cited on this site names this algorithm. Implementations: [OpenSSH](/openssh/).
+No guidance cited on this site names this algorithm. Implementations: [OpenSSH](/openssh/). Services: [GitLab.com](/gitlab/ssh/) uses it for its host key and accepts it for user keys, [since 2026-12-18](https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/).
