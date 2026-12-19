@@ -1,5 +1,16 @@
 # One entry per event, newest first. Link to the first-party source.
 # Keys: date, title, url, source, and optionally page (a page on this site) and icon (a simple-icons slug).
+- date: 2026-12-18
+  title: GitLab.com now supports post-quantum SSH keys
+  url: https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/
+  source: GitLab
+  icon: gitlab
+  page: /gitlab/ssh/
+- date: 2026-12-18
+  title: A Transition Plan for Post-Quantum DNSSEC
+  url: https://www.ietf.org/archive/id/draft-jabley-dnsop-pq-dnssec-transition-00.html
+  source: Joe Abley (IETF Internet-Draft)
+  page: /dnssec/
 - date: 2026-12-04
   title: Minisign 2 is here
   url: https://00f.net/2026/12/04/minisign2/

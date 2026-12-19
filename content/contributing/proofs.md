@@ -13,7 +13,7 @@ Different software configurations can result in different levels of PQC support.
 | `ssh-server` | [ssh-audit](https://github.com/jtesta/ssh-audit) | The key exchange and host key algorithms a server offers. |
 | `tls-client` | Wireshark (`tshark`) | The groups, key shares and signature algorithms in the first handshake message a client sends. |
 
-Each proof block shows a short summary, the tool and version, and a link to the tool's full report, so anyone can read the original output or run the same tool themselves.
+Each proof block shows a short summary, an excerpt of the tool's output, the tool and its version, so anyone can run the same tool themselves. SSH and client proofs also link to the tool's report. Values that change on every run, such as addresses, dates and random bytes, are left out.
 
 ## Embedding a proof
 
@@ -25,7 +25,7 @@ github-ssh
 ```
 ````
 
-The block is replaced with the result when the site is built. Each block shows when it was last checked and when the result last changed.
+The block is replaced with the result when the site is built. Proofs run daily. Each block shows when the result last changed, and since when a check has been failing.
 
 ## Adding a proof
 
