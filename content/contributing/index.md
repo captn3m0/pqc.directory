@@ -7,7 +7,7 @@ Anyone can propose a change. You do not need an account.
 
 ## Editing a page
 
-1. Open the page and choose **Edit this page** (in the top).
+1. Open the page and choose **Edit this page** (at the top).
 2. Change the Markdown on the left. The preview on the right updates as you type. On a phone, switch between the Write and Preview tabs.
 3. Add a one-line summary that names the source for your change.
 4. Complete the check and choose **Propose change**.
@@ -26,17 +26,17 @@ Use [Start a new page](/contributing/new-page/). It opens the editor with the st
 
 ## What makes a good edit
 
-1. Adding more notable software/protocol/services where people care about the PQC transition.
+1. Adding software, protocols or services where people care about the move to PQC.
 2. Correcting and updating details on specific pages, backed by references.
 3. Making things more readable and skimmable.
 
 ## Proofs
 
-We have some automation to automatically track PQC-readiness of web-servers, web clients, and ssh-servers. To contribute more such endpoints that should be automatically checked, see the <https://github.com/captn3m0/pqc-data> repository.
+Scheduled jobs check what web servers, web clients and SSH servers actually negotiate. To add an endpoint to those checks, see the [pqc-data repository](https://github.com/captn3m0/pqc-data) and [Proofs](/contributing/proofs/).
 
 ## Spam and review
 
-There is a spam check (via Akismet) and a captcha check (via CloudFlare turnstile) for the web-based PRs. Your IP address is sent to Akismet as part of this flow.
+Edits made on the site go through a spam check (Akismet) and a captcha (Cloudflare Turnstile). Your IP address is sent to Akismet as part of that check.
 
 ## Licence
 

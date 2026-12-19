@@ -49,7 +49,7 @@ Only `title` is required. `icon` is a [Simple Icons](https://simpleicons.org/) s
 
 ## Sections of a product or software page
 
-After the introduction, use these headings, in this order. Leave out a section that has nothing in it.
+After the introduction, use these headings, in this order. Leave out a section that has nothing in it. Most pages need only the introduction and one or two of these.
 
 ### Introduction
 
@@ -66,45 +66,13 @@ When a product has no post-quantum option at all, keep the page short: the intro
 
 Mitigation says in a sentence or two what a user can do today: a setting, a stronger classical option, a different tool. Quote the vendor or project where it has published guidance, with the exact command. Where it has not, a plain practical suggestion is fine; do not claim that anything is safe.
 
-### Cryptographic operations
+### What to know
 
-One subsection per operation the product performs, named for what the user sees: "Visitor connections", "SSH host keys", "Signed tokens". In each, say:
+Two to six bullets, each something a reader switching over would run into: a setting, a catch, what the other side needs, or what is coming next with a date. Start each with a few bold words. Put an exact setting or command in a code block here.
 
-- what the product's role is (server, client, signer, verifier, issuer);
-- which protocol is used, linked to its page;
-- which algorithms are used today, each linked to its page;
-- whether the operation establishes keys, authenticates a party, or signs something that is stored.
+### Which version you have
 
-Include operations that are still classical, and operations that are not affected because they use symmetric cryptography. Saying "webhook signatures use HMAC-SHA256 and are not affected" saves the reader a search.
-
-### Versions
-
-A table of which version or date brought each change, with a package URL where the software has one.
-
-| Change | Version or date | Package URL |
-|---|---|---|
-| Hybrid key exchange on by default | [10.0](https://www.openssh.com/txt/release-10.0) | `pkg:generic/openssh@10.0` |
-
-For hosted services, give the date and say which deployments it applies to.
-
-### Configuration
-
-Two subsections where they apply:
-
-- **Enabling PQC**: the exact setting, flag or command, in a code block.
-- **Disabling classical algorithms**: whether it is possible, who can do it (the vendor, an administrator, the end user), the exact setting, and what happens to peers that cannot comply.
-
-### Vendor commitments
-
-What the vendor has said it will do and has not yet shipped. Quote the commitment, give the date it was made and the date it targets. Keep superseded commitments and mark them as superseded.
-
-### Open work
-
-Open issues, draft pull requests, design proposals and declined requests. Give the current status.
-
-### Distributions
-
-For software that reaches users through packages or container images: which distributions carry which version, and what cryptographic library each is built against, where that changes the answer.
+For software and platforms: the command that shows the version, then one short table of current releases or distributions and what each supports. Keep only the rows people still run. Hosted services skip this section.
 
 ### Proofs
 

@@ -7,9 +7,9 @@ These guidelines help us decide whether to approve a change or not. Also see the
 
 ## Cite
 
-Citations are important. We prefer primary-sources (such as release changelogs), but third-party reputable sources can also be used (such as contributor blog posts). Links to source code are also acceptable.
+Citations are important. Primary sources such as release changelogs are best, but reputable third-party sources such as contributor blog posts are fine too. Links to source code are also acceptable.
 
-- Link the source inline, on the words that name it, as shown in the [style guide](/contributing/style-guide/#sources). Only use a footnote if it doesn't flow as text.
+- Link the source inline, on the words that name it, as shown in the [style guide](/contributing/style-guide/#sources). Use a footnote only when a link won't fit in the sentence.
 - Link an issue or pull request directly on its number.
 - Link to the most specific page: the changelog entry, not the changelog index.
 - For a page that is likely to disappear, add an archived copy.
@@ -27,11 +27,11 @@ It is okay to recommend an alternative (such as a fork) if no PQC support exists
 
 ## Scope
 
-Focus on PQC features, rollout, timelines. Symmetric crypto changes are not worth mentioning for eg.
+Focus on PQC features, rollout, timelines. Changes to symmetric cryptography, for example, aren't worth mentioning.
 
 ## Conflicts of interest
 
-People who work for a vendor are welcome to edit pages about its products, and often know them best. Please leave a comment in the PR about the same, or add "affiliated" to the edit summary.
+People who work for a vendor are welcome to edit pages about its products, and often know them best. Say so in a comment on the pull request, or add "affiliated" to the edit summary.
 
 ## Review
 
